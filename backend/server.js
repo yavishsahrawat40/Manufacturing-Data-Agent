@@ -55,19 +55,28 @@ Keep answers concise and helpful.`;
 
 // Chat Endpoint
 app.post('/api/chat', async (req, res) => {
-  const { message } = req.body;
+  const { message, history } = req.body;
 
   if (!message) {
     return res.status(400).json({ error: 'Message is required' });
   }
 
   try {
+    // Format history for Ollama
+    const contextMessages = history ? history.map(msg => ({
+      role: msg.sender === 'user' ? 'user' : 'assistant',
+      content: msg.text
+    })) : [];
+
+    const messages = [
+      { role: 'system', content: systemPrompt },
+      ...contextMessages,
+      { role: 'user', content: message }
+    ];
+
     const response = await ollama.chat({
       model: 'llama3.2',
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: message }
-      ],
+      messages: messages,
     });
 
     res.json({ response: response.message.content });

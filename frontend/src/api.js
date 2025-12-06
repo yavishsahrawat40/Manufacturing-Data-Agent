@@ -4,9 +4,9 @@ const api = axios.create({
   baseURL: 'http://localhost:5000/api',
 });
 
-export const sendMessage = async (message) => {
+export const sendMessage = async (message, history = []) => {
   try {
-    const response = await api.post('/chat', { message });
+    const response = await api.post('/chat', { message, history });
     return response.data.response;
   } catch (error) {
     console.error('API Error:', error);

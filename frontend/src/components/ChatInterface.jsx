@@ -25,7 +25,13 @@ const ChatInterface = () => {
     setIsLoading(true);
 
     try {
-      const responseText = await sendMessage(userMessage.text);
+      // Pass the current history (excluding the new message which isn't in state yet, but we want previous context)
+      // Actually, let's pass the latest messages including the one just added for local state context, 
+      // but usually the backend needs previous context + new message. 
+      // Our API takes 'message' (current) and 'history' (previous).
+      
+      const history = messages; // Previous messages
+      const responseText = await sendMessage(userMessage.text, history);
       const botMessage = { text: responseText, sender: 'bot', query: userMessage.text };
       setMessages(prev => [...prev, botMessage]);
     } catch (error) {
