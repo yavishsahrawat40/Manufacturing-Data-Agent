@@ -1,0 +1,26 @@
+{
+  "suppliers": [
+    { "id": "SUP001", "name": "Alpha Chem Labs", "category": "Chemicals", "contact": "alice@alphachem.com" },
+    { "id": "SUP002", "name": "MetalWorks Inc", "category": "Metals", "contact": "bob@metalworks.com" },
+    { "id": "SUP003", "name": "Global Packaging", "category": "Packaging", "contact": "carol@globalpack.com" }
+  ],
+  "raw_materials": [
+    { "id": "MAT001", "name": "Sodium Bicarbonate", "unit": "kg", "cost_per_unit": 50 },
+    { "id": "MAT002", "name": "Aluminum Sheets", "unit": "sq_meter", "cost_per_unit": 120 },
+    { "id": "MAT003", "name": "Plastic Pellets", "unit": "kg", "cost_per_unit": 20 }
+  ],
+  "inventory": [
+    { "material_id": "MAT001", "quantity": 500, "location": "Warehouse A" },
+    { "material_id": "MAT002", "quantity": 120, "location": "Warehouse B" },
+    { "material_id": "MAT003", "quantity": 1000, "location": "Warehouse A" }
+  ],
+  "purchase_orders": [
+    { "po_id": "PO-101", "supplier_id": "SUP001", "date": "2023-10-05", "status": "Delivered", "items": [{ "material_id": "MAT001", "quantity": 200 }] },
+    { "po_id": "PO-102", "supplier_id": "SUP002", "date": "2023-10-12", "status": "Pending", "items": [{ "material_id": "MAT002", "quantity": 50 }] },
+    { "po_id": "PO-103", "supplier_id": "SUP001", "date": "2023-11-01", "status": "Delivered", "items": [{ "material_id": "MAT001", "quantity": 300 }] }
+  ],
+  "production_batches": [
+    { "batch_id": "BAT-2025-001", "product": "Cleaning Solution", "date": "2025-12-06", "status": "Completed", "quantity_produced": 500 },
+    { "batch_id": "BAT-2025-002", "product": "Aluminum Casings", "date": "2025-12-06", "status": "In Progress", "quantity_produced": 150 }
+  ]
+}
